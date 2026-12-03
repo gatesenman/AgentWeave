@@ -14,9 +14,10 @@ pub enum SyncMode {
 
 impl SyncMode {
     pub fn from_str(s: &str) -> Self {
-        match s {
-            "on-save" => Self::OnSave,
+        match s.trim().to_ascii_lowercase().as_str() {
+            "on-save" | "onsave" | "on_save" => Self::OnSave,
             "manual" => Self::Manual,
+            "realtime" | "real-time" | "real_time" => Self::Realtime,
             _ => Self::Realtime,
         }
     }
@@ -47,9 +48,10 @@ pub enum LockStrategy {
 
 impl LockStrategy {
     pub fn from_str(s: &str) -> Self {
-        match s {
+        match s.trim().to_ascii_lowercase().replace('_', "-").as_str() {
             "merge" => Self::Merge,
             "lock" => Self::Lock,
+            "last-write-wins" | "lww" => Self::LastWriteWins,
             _ => Self::LastWriteWins,
         }
     }

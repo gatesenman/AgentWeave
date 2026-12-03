@@ -15,9 +15,10 @@ pub enum LockStrategy {
 
 impl LockStrategy {
     pub fn from_str(s: &str) -> Self {
-        match s {
+        match s.trim().to_ascii_lowercase().replace('_', "-").as_str() {
             "merge" => Self::Merge,
             "lock" => Self::Lock,
+            "last-write-wins" | "lww" => Self::LastWriteWins,
             _ => Self::LastWriteWins,
         }
     }
