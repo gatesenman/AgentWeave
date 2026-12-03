@@ -104,7 +104,7 @@ impl UpdateChecker {
         }
         let release: GitHubRelease = resp.error_for_status()?.json().await?;
 
-        let tag = release.tag_name.trim_start_matches('v');
+        let tag = normalize_release_tag(&release.tag_name);
         let remote_version = Version::parse(tag)?;
 
         if remote_version <= self.current_version {
@@ -129,6 +129,34 @@ impl UpdateChecker {
             published_at: release.published_at.unwrap_or_default(),
         }))
     }
+}
+
+
+/// Strip a single leading v/V from a GitHub release tag.
+pub fn normalize_release_tag(tag: &str) -> &str {
+    let tag = tag.trim();
+    tag.strip_prefix('v')
+        .or_else(|| tag.strip_prefix('V'))
+        .unwrap_or(tag)
+}
+
+/// True when repo is a canonical "owner/name" GitHub identifier.
+pub fn is_github_repo(repo: &str) -> bool {
+    let mut parts = repo.split('/');
+    match (parts.next(), parts.next(), parts.next()) {
+        (Some(owner), Some(name), None) => {
+            is_github_ident(owner) && is_github_ident(name)
+        }
+        _ => false,
+    }
+}
+
+fn is_github_ident(s: &str) -> bool {
+    !s.is_empty()
+        && s != "."
+        && s != ".."
+        && s.chars()
+            .all(|c| c.is_ascii_alphanumeric() || c == '.' || c == '_' || c == '-')
 }
 
 #[cfg(test)]
@@ -164,4 +192,22 @@ mod tests {
         assert_eq!(config.check_interval, Duration::from_secs(3600));
         assert!(config.api_token.is_none());
     }
+
+    #[test]
+    fn tag_strips_a_single_leading_v_of_either_case() {
+        assert_eq!(normalize_release_tag("v1.2.3"), "1.2.3");
+        assert_eq!(normalize_release_tag("V1.2.3"), "1.2.3");
+        assert_eq!(normalize_release_tag("vv1.2.3"), "v1.2.3");
+    }
+
+    #[test]
+    fn repo_must_be_owner_slash_name() {
+        assert!(is_github_repo("gatesenman/AgentWeave"));
+        assert!(!is_github_repo(""));
+        assert!(!is_github_repo("just-owner"));
+        assert!(!is_github_repo("a/b/c"));
+        assert!(!is_github_repo("../etc"));
+        assert!(!is_github_repo("a/b?x=1"));
+    }
 }
+
