@@ -111,6 +111,24 @@ impl AgentWeaveConfig {
         let content = std::fs::read_to_string(&main_config_path)?;
         let raw: RawConfigFile = serde_yaml::from_str(&content)?;
 
+        if raw.kind != "Project" {
+            return Err(AgentWeaveError::SchemaValidation(format!(
+                "kind must be Project, got {}",
+                raw.kind
+            )));
+        }
+        if !raw.api_version.starts_with("agentweave/v1") {
+            return Err(AgentWeaveError::SchemaValidation(format!(
+                "unsupported apiVersion: {}",
+                raw.api_version
+            )));
+        }
+        if raw.metadata.name.trim().is_empty() {
+            return Err(AgentWeaveError::SchemaValidation(
+                "metadata name must not be empty".into(),
+            ));
+        }
+
         let mut config = AgentWeaveConfig {
             metadata: raw.metadata,
             default_model: raw.spec.default_model,
