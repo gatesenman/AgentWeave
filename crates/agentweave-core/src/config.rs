@@ -1,7 +1,7 @@
 use crate::error::{AgentWeaveError, Result};
 use crate::schema::*;
 use serde::{Deserialize, Serialize};
-use std::collections::HashMap;
+use std::collections::{HashMap, HashSet};
 use std::path::{Path, PathBuf};
 
 /// Project metadata
@@ -111,6 +111,24 @@ impl AgentWeaveConfig {
         let content = std::fs::read_to_string(&main_config_path)?;
         let raw: RawConfigFile = serde_yaml::from_str(&content)?;
 
+        if raw.kind != "Project" {
+            return Err(AgentWeaveError::SchemaValidation(format!(
+                "kind must be Project, got {}",
+                raw.kind
+            )));
+        }
+        if !raw.api_version.starts_with("agentweave/v1") {
+            return Err(AgentWeaveError::SchemaValidation(format!(
+                "unsupported apiVersion: {}",
+                raw.api_version
+            )));
+        }
+        if raw.metadata.name.trim().is_empty() {
+            return Err(AgentWeaveError::SchemaValidation(
+                "metadata name must not be empty".into(),
+            ));
+        }
+
         let mut config = AgentWeaveConfig {
             metadata: raw.metadata,
             default_model: raw.spec.default_model,
@@ -137,6 +155,15 @@ impl AgentWeaveConfig {
 
         // Load agents
         config.agents = Self::load_agents(&config_dir)?;
+        let mut seen = HashSet::new();
+        for agent in &config.agents {
+            if !seen.insert(agent.name.as_str()) {
+                return Err(AgentWeaveError::SchemaValidation(format!(
+                    "duplicate agent name: {}",
+                    agent.name
+                )));
+            }
+        }
 
         // Load rules
         config.rules = Self::load_rules(&config_dir)?;
@@ -180,12 +207,16 @@ impl AgentWeaveConfig {
             let entry = entry?;
             let path = entry.path();
             if path.is_dir() {
-                let skill_file = path.join("skill.yaml");
-                if skill_file.exists() {
-                    let content = std::fs::read_to_string(&skill_file)?;
-                    let skill: SkillDef = serde_yaml::from_str(&content)?;
-                    skills.push(skill);
-                }
+                let skill_file = if path.join("skill.yaml").exists() {
+                    path.join("skill.yaml")
+                } else if path.join("skill.yml").exists() {
+                    path.join("skill.yml")
+                } else {
+                    continue;
+                };
+                let content = std::fs::read_to_string(&skill_file)?;
+                let skill: SkillDef = serde_yaml::from_str(&content)?;
+                skills.push(skill);
             }
         }
         Ok(skills)
@@ -198,8 +229,16 @@ impl AgentWeaveConfig {
             return Ok(Vec::new());
         }
         let content = std::fs::read_to_string(&servers_file)?;
-        let servers: Vec<McpServerConfig> = serde_yaml::from_str(&content)?;
-        Ok(servers)
+        #[derive(Deserialize)]
+        #[serde(untagged)]
+        enum McpServersFile {
+            Seq(Vec<McpServerConfig>),
+            Map { servers: Vec<McpServerConfig> },
+        }
+        let file: McpServersFile = serde_yaml::from_str(&content)?;
+        Ok(match file {
+            McpServersFile::Seq(servers) | McpServersFile::Map { servers } => servers,
+        })
     }
 
     fn load_hooks(config_dir: &Path) -> Result<Vec<HookDef>> {
