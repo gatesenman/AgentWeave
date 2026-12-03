@@ -1,7 +1,7 @@
 use crate::error::{AgentWeaveError, Result};
 use crate::schema::*;
 use serde::{Deserialize, Serialize};
-use std::collections::HashMap;
+use std::collections::{HashMap, HashSet};
 use std::path::{Path, PathBuf};
 
 /// Project metadata
@@ -155,6 +155,15 @@ impl AgentWeaveConfig {
 
         // Load agents
         config.agents = Self::load_agents(&config_dir)?;
+        let mut seen = HashSet::new();
+        for agent in &config.agents {
+            if !seen.insert(agent.name.as_str()) {
+                return Err(AgentWeaveError::SchemaValidation(format!(
+                    "duplicate agent name: {}",
+                    agent.name
+                )));
+            }
+        }
 
         // Load rules
         config.rules = Self::load_rules(&config_dir)?;
@@ -198,12 +207,16 @@ impl AgentWeaveConfig {
             let entry = entry?;
             let path = entry.path();
             if path.is_dir() {
-                let skill_file = path.join("skill.yaml");
-                if skill_file.exists() {
-                    let content = std::fs::read_to_string(&skill_file)?;
-                    let skill: SkillDef = serde_yaml::from_str(&content)?;
-                    skills.push(skill);
-                }
+                let skill_file = if path.join("skill.yaml").exists() {
+                    path.join("skill.yaml")
+                } else if path.join("skill.yml").exists() {
+                    path.join("skill.yml")
+                } else {
+                    continue;
+                };
+                let content = std::fs::read_to_string(&skill_file)?;
+                let skill: SkillDef = serde_yaml::from_str(&content)?;
+                skills.push(skill);
             }
         }
         Ok(skills)
