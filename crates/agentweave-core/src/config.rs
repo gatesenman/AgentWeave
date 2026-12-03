@@ -229,8 +229,16 @@ impl AgentWeaveConfig {
             return Ok(Vec::new());
         }
         let content = std::fs::read_to_string(&servers_file)?;
-        let servers: Vec<McpServerConfig> = serde_yaml::from_str(&content)?;
-        Ok(servers)
+        #[derive(Deserialize)]
+        #[serde(untagged)]
+        enum McpServersFile {
+            Seq(Vec<McpServerConfig>),
+            Map { servers: Vec<McpServerConfig> },
+        }
+        let file: McpServersFile = serde_yaml::from_str(&content)?;
+        Ok(match file {
+            McpServersFile::Seq(servers) | McpServersFile::Map { servers } => servers,
+        })
     }
 
     fn load_hooks(config_dir: &Path) -> Result<Vec<HookDef>> {
