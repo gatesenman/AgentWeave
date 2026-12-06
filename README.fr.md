@@ -64,7 +64,6 @@ AgentWeave définit une **spécification surensemble** pour la configuration d'a
 
 ## Configuration
 
-```bash
 
 ## Documentation
 

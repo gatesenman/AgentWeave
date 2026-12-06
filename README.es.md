@@ -64,7 +64,6 @@ AgentWeave define una **especificación superconjunto** para la configuración d
 
 ## Configuración
 
-```bash
 
 ## Documentación
 

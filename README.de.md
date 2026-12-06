@@ -64,7 +64,6 @@ AgentWeave definiert eine **Obermengenspezifikation** für die KI-Agentenkonfigu
 
 ## Konfiguration
 
-```bash
 
 ## Dokumentation
 
