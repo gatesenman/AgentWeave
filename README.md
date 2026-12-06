@@ -64,7 +64,6 @@ AgentWeave defines a **superset specification** for AI agent configuration and p
 
 ## Configuration
 
-```bash
 
 ## Documentation
 

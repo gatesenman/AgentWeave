@@ -37,8 +37,6 @@ AgentWeave 定义了一套 **AI 智能体配置超集规范**，并提供完整�
 ```bash
 cargo install --path crates/agentweave-cli
 
-curl -fsSL https://github.com/gaosichun888/AgentWeave/releases/latest/download/agentweave-linux-x86_64.tar.gz | tar xz
-sudo mv agentweave /usr/local/bin/
 ```
 
 ## 界面截图
@@ -83,7 +81,6 @@ sudo mv agentweave /usr/local/bin/
 
 ## 配置
 
-```bash
 
 ## 相关文档
 
