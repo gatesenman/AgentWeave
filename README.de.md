@@ -12,7 +12,7 @@ Vereinheitlichte herstellerübergreifende Verwaltungsplattform für KI-Agentenko
 <a href="#supported-vendors">Anbieter</a> •
 <a href="#architecture">Architektur</a> •
 <a href="#documentation">Dokumentation</a> •
-<a href="README_zh-CN.md">中文文档</a>
+<a href="docs/zh-CN.md">中文文档</a>
 
 AgentWeave definiert eine **Obermengenspezifikation** für die KI-Agentenkonfiguration und stellt eine vollständige Werkzeugkette bereit, um:
 

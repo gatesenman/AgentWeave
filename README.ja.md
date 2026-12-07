@@ -12,7 +12,7 @@
 <a href="#supported-vendors">ベンダー</a> •
 <a href="#architecture">構成</a> •
 <a href="#documentation">文書</a> •
-<a href="README_zh-CN.md">中文文档</a>
+<a href="docs/zh-CN.md">中文文档</a>
 
 AgentWeave は AI エージェント設定の **上位集合仕様** を定義し、次のための完全なツールチェーンを提供します：
 
