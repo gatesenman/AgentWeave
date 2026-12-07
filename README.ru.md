@@ -7,10 +7,9 @@
 <strong>Единая кросс-вендорная платформа управления конфигурацией ИИ-агентов</strong><br>
 <em>Unified Cross-Vendor AI Agent Configuration Management</em>
 
+<a href="#screenshots">Скриншоты</a> •
 <a href="#features">Возможности</a> •
-<a href="#quick-start">Быстрый старт</a> •
-<a href="#supported-vendors">Поставщики</a> •
-<a href="#architecture">Архитектура</a> •
+<a href="#configuration">Конфигурация</a> •
 <a href="#documentation">Документация</a> •
 <a href="docs/zh-CN.md">中文文档</a>
 

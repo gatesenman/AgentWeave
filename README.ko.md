@@ -7,10 +7,9 @@
 <strong>크로스 벤더 통합 에이전트 구성 관리 플랫폼</strong><br>
 <em>Unified Cross-Vendor AI Agent Configuration Management</em>
 
+<a href="#screenshots">스크린샷</a> •
 <a href="#features">기능</a> •
-<a href="#quick-start">빠른 시작</a> •
-<a href="#supported-vendors">벤더</a> •
-<a href="#architecture">구성</a> •
+<a href="#configuration">구성</a> •
 <a href="#documentation">문서</a> •
 <a href="docs/zh-CN.md">中文文档</a>
 
