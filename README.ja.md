@@ -7,11 +7,10 @@
 <strong>クロスベンダー統一エージェント設定管理プラットフォーム</strong><br>
 <em>Unified Cross-Vendor AI Agent Configuration Management</em>
 
-<a href="#features">機能</a> •
-<a href="#quick-start">クイックスタート</a> •
-<a href="#supported-vendors">ベンダー</a> •
-<a href="#architecture">構成</a> •
-<a href="#documentation">文書</a> •
+<a href="#スクリーンショット">スクリーンショット</a> •
+<a href="#機能">機能</a> •
+<a href="#設定">設定</a> •
+<a href="#関連ドキュメント">関連ドキュメント</a> •
 <a href="docs/zh-CN.md">中文文档</a>
 
 AgentWeave は AI エージェント設定の **上位集合仕様** を定義し、次のための完全なツールチェーンを提供します：

@@ -7,10 +7,9 @@ Plateforme unifiée de gestion de la configuration d'agents IA multi-fournisseur
 <strong>Plateforme unifiée de gestion de la configuration d'agents IA multi-fournisseurs</strong><br>
 <em>Unified Cross-Vendor AI Agent Configuration Management</em>
 
-<a href="#features">Fonctions</a> •
-<a href="#quick-start">Démarrage rapide</a> •
-<a href="#supported-vendors">Fournisseurs</a> •
-<a href="#architecture">Architecture</a> •
+<a href="#captures-décran">Captures d'écran</a> •
+<a href="#fonctionnalités">Fonctionnalités</a> •
+<a href="#configuration">Configuration</a> •
 <a href="#documentation">Documentation</a> •
 <a href="docs/zh-CN.md">中文文档</a>
 

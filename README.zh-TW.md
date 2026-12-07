@@ -7,11 +7,10 @@
 <strong>跨廠商 AI 智能體統一配置管理平臺</strong><br>
 <em>定義一次，生成全部 — 無縫遷移 AI 開發工具</em>
 
-<a href="#功能特性">功能</a> •
-<a href="#快速開始">快速開始</a> •
-<a href="#支持廠商">廠商</a> •
-<a href="#架構設計">架構</a> •
-<a href="#文檔">文檔</a> •
+<a href="#介面截圖">介面截圖</a> •
+<a href="#功能特色">功能特色</a> •
+<a href="#設定">設定</a> •
+<a href="#相關文件">相關文件</a> •
 <a href="README.md">English</a>
 
 AgentWeave 定義了一套 **AI 智能體配置超集規範**，並提供完整工具鏈：

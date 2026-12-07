@@ -7,10 +7,10 @@
 <strong>크로스 벤더 통합 에이전트 구성 관리 플랫폼</strong><br>
 <em>Unified Cross-Vendor AI Agent Configuration Management</em>
 
-<a href="#screenshots">스크린샷</a> •
-<a href="#features">기능</a> •
-<a href="#configuration">구성</a> •
-<a href="#documentation">문서</a> •
+<a href="#스크린샷">스크린샷</a> •
+<a href="#기능">기능</a> •
+<a href="#구성">구성</a> •
+<a href="#관련-문서">관련 문서</a> •
 <a href="docs/zh-CN.md">中文文档</a>
 
 AgentWeave는 AI 에이전트 구성의 **상위 집합 사양**을 정의하고 다음을 위한 완전한 도구 체인을 제공합니다:
