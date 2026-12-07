@@ -7,11 +7,10 @@ Plataforma unificada de gestión de configuración de agentes de IA entre provee
 <strong>Plataforma unificada de gestión de configuración de agentes de IA entre proveedores</strong><br>
 <em>Unified Cross-Vendor AI Agent Configuration Management</em>
 
-<a href="#features">Funciones</a> •
-<a href="#quick-start">Inicio rápido</a> •
-<a href="#supported-vendors">Proveedores</a> •
-<a href="#architecture">Arquitectura</a> •
-<a href="#documentation">Documentación</a> •
+<a href="#capturas-de-pantalla">Capturas de pantalla</a> •
+<a href="#funciones">Funciones</a> •
+<a href="#configuración">Configuración</a> •
+<a href="#documentación">Documentación</a> •
 <a href="docs/zh-CN.md">中文文档</a>
 
 AgentWeave define una **especificación superconjunto** para la configuración de agentes de IA y ofrece una cadena de herramientas completa para:

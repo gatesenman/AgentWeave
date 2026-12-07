@@ -7,11 +7,10 @@ Vereinheitlichte herstellerübergreifende Verwaltungsplattform für KI-Agentenko
 <strong>Vereinheitlichte herstellerübergreifende Verwaltungsplattform für KI-Agentenkonfiguration</strong><br>
 <em>Unified Cross-Vendor AI Agent Configuration Management</em>
 
-<a href="#features">Funktionen</a> •
-<a href="#quick-start">Schnellstart</a> •
-<a href="#supported-vendors">Anbieter</a> •
-<a href="#architecture">Architektur</a> •
-<a href="#documentation">Dokumentation</a> •
+<a href="#screenshots">Screenshots</a> •
+<a href="#funktionen">Funktionen</a> •
+<a href="#konfiguration">Konfiguration</a> •
+<a href="#dokumentation">Dokumentation</a> •
 <a href="docs/zh-CN.md">中文文档</a>
 
 AgentWeave definiert eine **Obermengenspezifikation** für die KI-Agentenkonfiguration und stellt eine vollständige Werkzeugkette bereit, um:
