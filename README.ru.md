@@ -12,7 +12,7 @@
 <a href="#supported-vendors">Поставщики</a> •
 <a href="#architecture">Архитектура</a> •
 <a href="#documentation">Документация</a> •
-<a href="README_zh-CN.md">中文文档</a>
+<a href="docs/zh-CN.md">中文文档</a>
 
 AgentWeave определяет **надмножество спецификации** конфигурации ИИ-агентов и предоставляет полный набор инструментов, чтобы:
 

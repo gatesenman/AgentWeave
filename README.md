@@ -7,12 +7,11 @@ Unified cross-vendor AI agent configuration management platform    Unified Cross
 <strong>Unified cross-vendor AI agent configuration management platform</strong><br>
 <em>Unified Cross-Vendor AI Agent Configuration Management</em>
 
+<a href="#screenshots">Screenshots</a> •
 <a href="#features">Features</a> •
-<a href="#quick-start">Quick Start</a> •
-<a href="#supported-vendors">Vendors</a> •
-<a href="#architecture">Architecture</a> •
+<a href="#configuration">Configuration</a> •
 <a href="#documentation">Docs</a> •
-<a href="README_zh-CN.md">Chinese docs</a>
+<a href="docs/zh-CN.md">Chinese docs</a>
 
 AgentWeave defines a **superset specification** for AI agent configuration and provides a complete toolchain to:
 

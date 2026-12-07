@@ -12,7 +12,7 @@
 <a href="#supported-vendors">벤더</a> •
 <a href="#architecture">구성</a> •
 <a href="#documentation">문서</a> •
-<a href="README_zh-CN.md">中文文档</a>
+<a href="docs/zh-CN.md">中文文档</a>
 
 AgentWeave는 AI 에이전트 구성의 **상위 집합 사양**을 정의하고 다음을 위한 완전한 도구 체인을 제공합니다:
 
