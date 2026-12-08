@@ -63,7 +63,6 @@ O AgentWeave define uma **especificação superconjunto** para a configuração 
 
 ## Configuração
 
-
 ## Documentação
 
 - [Registo de alterações](CHANGELOG.md)
@@ -87,8 +86,3 @@ Este projeto é licenciado sob a licença MIT. Consulte o ficheiro [LICENSE](LIC
 ```bash
 curl -s https://api.github.com/repos/gatesenman/AgentWeave/releases/latest | python3 -c "import sys,json; d=json.load(sys.stdin); print(d.get('tag_name'), d.get('html_url'))"
 ```
-
-## 版权说明
-
-Copyright © 2026 gaosichun540（ken · https://x.com/gaosichun540）
-
