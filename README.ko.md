@@ -63,7 +63,6 @@ AgentWeave는 AI 에이전트 구성의 **상위 집합 사양**을 정의하고
 
 ## 구성
 
-
 ## 관련 문서
 
 - [변경 기록](CHANGELOG.md)
@@ -87,8 +86,3 @@ AgentWeave는 AI 에이전트 구성의 **상위 집합 사양**을 정의하고
 ```bash
 curl -s https://api.github.com/repos/gatesenman/AgentWeave/releases/latest | python3 -c "import sys,json; d=json.load(sys.stdin); print(d.get('tag_name'), d.get('html_url'))"
 ```
-
-## 版权说明
-
-Copyright © 2026 gaosichun540（ken · https://x.com/gaosichun540）
-
