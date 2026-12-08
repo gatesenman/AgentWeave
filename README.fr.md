@@ -63,7 +63,6 @@ AgentWeave définit une **spécification surensemble** pour la configuration d'a
 
 ## Configuration
 
-
 ## Documentation
 
 - [Journal des modifications](CHANGELOG.md)
@@ -87,8 +86,3 @@ Ce projet est placé sous licence MIT. Voir le fichier [LICENSE](LICENSE) pour l
 ```bash
 curl -s https://api.github.com/repos/gatesenman/AgentWeave/releases/latest | python3 -c "import sys,json; d=json.load(sys.stdin); print(d.get('tag_name'), d.get('html_url'))"
 ```
-
-## 版权说明
-
-Copyright © 2026 gaosichun540（ken · https://x.com/gaosichun540）
-

@@ -63,7 +63,6 @@ AgentWeave は AI エージェント設定の **上位集合仕様** を定義�
 
 ## 設定
 
-
 ## 関連ドキュメント
 
 - [変更履歴](CHANGELOG.md)
@@ -87,8 +86,3 @@ Issue とプルリクエストを歓迎します。詳細は [CONTRIBUTING.md](C
 ```bash
 curl -s https://api.github.com/repos/gatesenman/AgentWeave/releases/latest | python3 -c "import sys,json; d=json.load(sys.stdin); print(d.get('tag_name'), d.get('html_url'))"
 ```
-
-## 版权说明
-
-Copyright © 2026 gaosichun540（ken · https://x.com/gaosichun540）
-
